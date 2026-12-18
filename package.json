@@ -16,10 +16,10 @@
     "zip": "git archive --format=zip --prefix=anima/ -o ../anima.zip HEAD"
   },
   "dependencies": {
-    "@auth/core": "^0.41.1",
-    "@convex-dev/auth": "^0.0.96",
+    "@auth/core": "^0.41.3",
+    "@convex-dev/auth": "^0.0.100",
     "@convex-dev/static-hosting": "^0.2.1",
-    "convex": "^1.46.0",
+    "convex": "^1.52.0",
     "framer-motion": "^14.0.0",
     "lucide-react": "^1.52.0",
     "react": "^19.3.0",
@@ -31,11 +31,16 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
     "jose": "^6.2.12",
-    "playwright": "^1.49.1",
+    "playwright": "^1.55.1",
     "sharp": "^0.35.5",
     "typescript": "~5.9",
-    "vite": "^7.3.7",
+    "vite": "^7.3.8",
     "vite-plugin-pwa": "^2.0.0",
     "workbox-window": "^7.4.1"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "^14.0.9"
+    }
   }
 }
