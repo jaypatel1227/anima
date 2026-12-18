@@ -1,0 +1,40 @@
+{
+  "name": "anima",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && vite build",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && tsc -p convex",
+    "preview": "vite preview",
+    "icons": "node scripts/make-icons.mjs",
+    "jwt-keys": "node scripts/generate-jwt-keys.mjs",
+    "deploy": "bash deploy.sh",
+    "test:backend": "node scripts/e2e-backend.mjs",
+    "zip": "git archive --format=zip --prefix=anima/ -o ../anima.zip HEAD"
+  },
+  "dependencies": {
+    "@auth/core": "^0.41.1",
+    "@convex-dev/auth": "^0.0.96",
+    "@convex-dev/static-hosting": "^0.2.1",
+    "convex": "^1.46.0",
+    "framer-motion": "^14.0.0",
+    "lucide-react": "^1.52.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "jose": "^6.2.12",
+    "playwright": "^1.49.1",
+    "sharp": "^0.35.5",
+    "typescript": "~5.9",
+    "vite": "^7.3.7",
+    "vite-plugin-pwa": "^2.0.0",
+    "workbox-window": "^7.4.1"
+  }
+}

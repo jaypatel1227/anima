@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#6C78FF" stop-opacity="0.28"/><stop offset="1" stop-color="#6C78FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#09090C"/>
+  <rect width="64" height="64" rx="14" fill="url(#glow)"/>
+  <g transform="translate(4.48 4.48) scale(0.86)">
+  <defs>
+    <linearGradient id="iga" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#B9C0FF"/><stop offset="1" stop-color="#6F78F2"/>
+    </linearGradient>
+    <linearGradient id="igb" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#B8EEF5"/><stop offset="1" stop-color="#4FB4CC"/>
+    </linearGradient>
+    <linearGradient id="igl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6FF"/>
+    </linearGradient>
+    <radialGradient id="ihi" cx="0.32" cy="0.28" r="0.75">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ish" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.7" stop-color="#1A1F66" stop-opacity="0"/><stop offset="1" stop-color="#1A1F66" stop-opacity="0.35"/>
+    </radialGradient>
+    <clipPath id="ica"><circle cx="27.5" cy="36" r="19"/></clipPath>
+  </defs>
+  <circle cx="27.5" cy="36" r="19" fill="url(#iga)"/>
+  <circle cx="27.5" cy="36" r="19" fill="url(#ish)"/>
+  <circle cx="27.5" cy="36" r="19" fill="url(#ihi)"/>
+  <circle cx="42.5" cy="21.5" r="12.5" fill="url(#igb)" fill-opacity="0.92"/>
+  <circle cx="42.5" cy="21.5" r="12.5" fill="url(#ihi)"/>
+  <circle cx="42.5" cy="21.5" r="12.5" fill="url(#igl)" clip-path="url(#ica)"/>
+  <circle cx="42.5" cy="21.5" r="11.9" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.2"
+    stroke-dasharray="22 200" transform="rotate(-150 42.5 21.5)" stroke-linecap="round"/>
+  <circle cx="27.5" cy="36" r="18.4" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.2"
+    stroke-dasharray="20 200" transform="rotate(-160 27.5 36)" stroke-linecap="round"/></g>
+</svg>
