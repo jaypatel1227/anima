@@ -1,5 +1,8 @@
 
-.env.local
+.env
+.env.*
+.convex/
+/work/
 node_modules
 dist
 *.log

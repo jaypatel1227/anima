@@ -11,25 +11,27 @@ cd "$(dirname "$0")"
 
 [ -d node_modules ] || npm ci
 
-# --prod is only needed when using a logged-in CLI (no deploy key); a prod
-# deploy key already targets production, and `env` commands follow it.
-ENV_FLAGS=()
-if [ -z "${CONVEX_DEPLOY_KEY:-}" ]; then
-  ENV_FLAGS=(--prod)
-fi
-
-# 1) Work out the production site URL.
-if [ -n "${CONVEX_DEPLOY_KEY:-}" ]; then
-  # Key format: prod:<deployment-name>|<secret>
-  DEPLOYMENT="${CONVEX_DEPLOY_KEY%%|*}"
-  DEPLOYMENT="${DEPLOYMENT#*:}"
+ENV_FLAGS=(--prod)
+# An empty exported value prevents the CLI from picking up a deploy key from dotenv.
+export CONVEX_DEPLOY_KEY="${CONVEX_DEPLOY_KEY:-${CONVEX_DEPLOYMENT_TOKEN:-}}" CONVEX_DEPLOYMENT_TOKEN=
+if [ -n "$CONVEX_DEPLOY_KEY" ]; then
+  if [[ ! "$CONVEX_DEPLOY_KEY" =~ ^prod:([a-z0-9-]+)\|.+$ ]]; then
+    echo "CONVEX_DEPLOY_KEY must be a production deployment key (prod:<deployment>|<secret>)." >&2
+    exit 1
+  fi
+  DEPLOYMENT="${BASH_REMATCH[1]}"
+  ENV_FLAGS=()
 else
-  DEPLOYMENT="$(npx convex function-spec --prod 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const u=JSON.parse(s).url;console.log(new URL(u).hostname.split(".")[0])}catch{}})')"
-fi
-if [ -z "$DEPLOYMENT" ]; then
-  echo "Could not determine the production deployment name." >&2
-  echo "Set CONVEX_DEPLOY_KEY, or export DEPLOYMENT=<name> and re-run." >&2
-  exit 1
+  if ! DEPLOYMENT="$(npx convex function-spec --prod | node --input-type=module -e '
+    import { readFileSync } from "node:fs";
+    const host = new URL(JSON.parse(readFileSync(0, "utf8")).url).hostname;
+    const match = host.match(/^([a-z0-9-]+)\.convex\.cloud$/);
+    if (!match) process.exit(1);
+    console.log(match[1]);
+  ')"; then
+    echo "Could not determine the production deployment. Link the Convex project or set CONVEX_DEPLOY_KEY." >&2
+    exit 1
+  fi
 fi
 SITE_URL="https://${DEPLOYMENT}.convex.site"
 echo "▶ Production deployment: $DEPLOYMENT  ($SITE_URL)"
