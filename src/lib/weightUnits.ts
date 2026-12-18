@@ -20,9 +20,6 @@ export function fmtExact(v: number) {
 export function fmtApprox(v: number) {
   return String(Math.round(v * 10) / 10);
 }
-/** "132.5 lb" in the given unit for a stored kg value. */
-export const fmtIn = (kg: number, u: WU) => `${fmtExact(toUnit(kg, u))} ${u}`;
-
 /**
  * Ruler stops in a unit. lb: 2.5 below 40, 5 from 40 up (to 800).
  * kg: 1.25 below 20, 2.5 from 20 up (to 400). Labels every 4 stops land on

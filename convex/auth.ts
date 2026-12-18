@@ -1,6 +1,6 @@
 import { convexAuth } from "@convex-dev/auth/server";
 import Google from "@auth/core/providers/google";
-import { DEFAULTS } from "./profile";
+import { PROFILE_DEFAULTS } from "../shared/profile";
 import type { MutationCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 
@@ -43,7 +43,7 @@ export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
         .query("profiles")
         .withIndex("by_user", (q) => q.eq("userId", userId))
         .unique();
-      if (!existing) await db.insert("profiles", { userId, ...DEFAULTS, updatedAt: Date.now() });
+      if (!existing) await db.insert("profiles", { userId, ...PROFILE_DEFAULTS, updatedAt: Date.now() });
     },
   },
 });
