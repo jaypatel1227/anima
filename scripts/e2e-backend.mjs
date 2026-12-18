@@ -24,6 +24,9 @@ ok(r?.token, "test session minted for a throwaway user");
 c.setAuth(r.token);
 const me = await c.query(api.users.viewer, {});
 ok(me?.email === email, "viewer is the new user");
+const defaults = await c.query(api.profile.get, {});
+ok(!defaults.isDefault && defaults.calorieGoal === 2200 && defaults.units === "imperial" &&
+  defaults.trackProtein && !defaults.trackCarbs && !defaults.trackFat, "new user profile has the default settings");
 
 // unauthenticated access is rejected
 const anon = new ConvexHttpClient(url);

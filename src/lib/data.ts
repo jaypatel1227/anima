@@ -1,38 +1,24 @@
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import type { Doc } from "../../convex/_generated/dataModel";
+import type { FoodHit } from "../../convex/food";
+import { PROFILE_DEFAULTS } from "../../shared/profile";
 import type { Units } from "./units";
 
-export type Meal = "breakfast" | "lunch" | "dinner" | "snacks";
+export type { FoodHit };
+export type FoodEntry = Doc<"foodEntries">;
+export type Meal = FoodEntry["meal"];
+type Per100 = FoodHit["per100"];
 export const MEALS: { id: Meal; label: string }[] = [
   { id: "breakfast", label: "Breakfast" },
   { id: "lunch", label: "Lunch" },
   { id: "dinner", label: "Dinner" },
   { id: "snacks", label: "Snack" },
 ];
-export type FoodEntry = Doc<"foodEntries">;
-export type Per100 = { kcal: number; protein?: number; carbs?: number; fat?: number };
-export type FoodHit = {
-  code: string;
-  name: string;
-  brand?: string;
-  per100: Per100;
-  servingG?: number;
-  servingLabel?: string;
-  image?: string;
-};
-
-export const DEFAULT_PROFILE = {
-  calorieGoal: 2200,
-  proteinG: 160,
-  carbsG: 220,
-  fatG: 70,
-  units: "imperial" as Units,
-  subtractExercise: false,
+const DEFAULT_PROFILE = {
+  ...PROFILE_DEFAULTS,
+  units: PROFILE_DEFAULTS.units as Units,
   goalWeightKg: undefined as number | undefined,
-  trackProtein: true,
-  trackCarbs: false,
-  trackFat: false,
 };
 
 export type MacroKey = "protein" | "carbs" | "fat";

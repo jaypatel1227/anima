@@ -11,6 +11,7 @@
     "icons": "node scripts/make-icons.mjs",
     "jwt-keys": "node scripts/generate-jwt-keys.mjs",
     "deploy": "bash deploy.sh",
+    "test": "node --test scripts/deploy.test.mjs",
     "test:backend": "node scripts/e2e-backend.mjs",
     "zip": "git archive --format=zip --prefix=anima/ -o ../anima.zip HEAD"
   },

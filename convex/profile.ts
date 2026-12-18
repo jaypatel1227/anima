@@ -2,19 +2,7 @@ import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { requireUser, checkNum } from "./lib";
-
-export const DEFAULTS = {
-  calorieGoal: 2200,
-  proteinG: 160,
-  carbsG: 220,
-  fatG: 70,
-  units: "imperial" as const,
-  subtractExercise: false,
-  // Only protein is tracked by default; carbs and fat are opt-in.
-  trackProtein: true,
-  trackCarbs: false,
-  trackFat: false,
-};
+import { PROFILE_DEFAULTS } from "../shared/profile";
 
 export const get = query({
   args: {},
@@ -26,12 +14,12 @@ export const get = query({
       .withIndex("by_user", (q) => q.eq("userId", userId))
       .unique();
     return {
-      ...DEFAULTS,
+      ...PROFILE_DEFAULTS,
       goalWeightKg: undefined as number | undefined,
       ...(p ?? {}),
-      trackProtein: p?.trackProtein ?? DEFAULTS.trackProtein,
-      trackCarbs: p?.trackCarbs ?? DEFAULTS.trackCarbs,
-      trackFat: p?.trackFat ?? DEFAULTS.trackFat,
+      trackProtein: p?.trackProtein ?? PROFILE_DEFAULTS.trackProtein,
+      trackCarbs: p?.trackCarbs ?? PROFILE_DEFAULTS.trackCarbs,
+      trackFat: p?.trackFat ?? PROFILE_DEFAULTS.trackFat,
       isDefault: !p,
     };
   },
@@ -69,7 +57,7 @@ export const update = mutation({
     } else {
       await ctx.db.insert("profiles", {
         userId,
-        ...DEFAULTS,
+        ...PROFILE_DEFAULTS,
         ...(patch as object),
         updatedAt: Date.now(),
       } as never);

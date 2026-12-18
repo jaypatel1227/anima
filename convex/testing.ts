@@ -2,7 +2,7 @@ import { internalAction, internalMutation } from "./_generated/server";
 import { internal } from "./_generated/api";
 import { v, ConvexError } from "convex/values";
 import type { Id } from "./_generated/dataModel";
-import { DEFAULTS } from "./profile";
+import { PROFILE_DEFAULTS } from "../shared/profile";
 import { TEST_EMAIL } from "./lib";
 
 /**
@@ -23,7 +23,7 @@ export const upsertTestUser = internalMutation({
       .unique();
     if (existing) return existing._id;
     const userId = await ctx.db.insert("users", { email, ...(name ? { name } : {}) });
-    await ctx.db.insert("profiles", { userId, ...DEFAULTS, updatedAt: Date.now() });
+    await ctx.db.insert("profiles", { userId, ...PROFILE_DEFAULTS, updatedAt: Date.now() });
     return userId;
   },
 });

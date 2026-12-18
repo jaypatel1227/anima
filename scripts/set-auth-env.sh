@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
-# Sets Convex Auth env vars (JWT_PRIVATE_KEY, JWKS, SITE_URL) on a deployment
-# if they are missing, and checks the Google OAuth ones (AUTH_GOOGLE_ID,
-# AUTH_GOOGLE_SECRET) exist. Pass extra convex CLI flags, e.g. --prod.
-# SITE_URL must be given as the first arg.
+# Usage: scripts/set-auth-env.sh <site-url> [--prod]
 set -euo pipefail
-SITE_URL_VALUE="$1"; shift || true
+SITE_URL_VALUE="${1:?Usage: scripts/set-auth-env.sh <site-url> [--prod]}"; shift
 cd "$(dirname "$0")/.."
-existing="$(npx convex env list "$@" 2>/dev/null | cut -d= -f1 || true)"
+existing="$(npx convex env list "$@" | cut -d= -f1)"
+missing=()
+for k in AUTH_GOOGLE_ID AUTH_GOOGLE_SECRET; do grep -qx "$k" <<<"$existing" || missing+=("$k"); done
+if [ ${#missing[@]} -gt 0 ]; then
+  echo "✖ Missing ${missing[*]}. Set the Google OAuth credentials in the Convex deployment's environment variables." >&2
+  exit 1
+fi
+
 if ! grep -qx JWT_PRIVATE_KEY <<<"$existing" || ! grep -qx JWKS <<<"$existing"; then
   tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
   node scripts/generate-jwt-keys.mjs --out "$tmp"
@@ -18,11 +22,4 @@ else
 fi
 npx convex env set "$@" SITE_URL "$SITE_URL_VALUE" >/dev/null
 echo "✓ SITE_URL=$SITE_URL_VALUE"
-missing=()
-for k in AUTH_GOOGLE_ID AUTH_GOOGLE_SECRET; do grep -qx "$k" <<<"$existing" || missing+=("$k"); done
-if [ ${#missing[@]} -gt 0 ]; then
-  echo "✖ Missing ${missing[*]} on this deployment. Google sign-in won't work until they're set:" >&2
-  echo "  npx convex env set $* AUTH_GOOGLE_ID <client id>   (secret: dashboard → Settings → Environment Variables)" >&2
-  exit 1
-fi
 echo "✓ AUTH_GOOGLE_ID and AUTH_GOOGLE_SECRET present"
