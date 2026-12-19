@@ -71,7 +71,7 @@ export function Settings() {
               <div className="row-item">
                 <span className="row-main">
                   <div className="row-title">Goal weight</div>
-                  <div className="row-sub">Optional, drawn on the weight chart</div>
+                  <div className="row-sub">Optional chart target</div>
                 </span>
                 <div style={{ width: 132 }}><NumField value={f.goalW} onChange={(v) => setF({ ...f, goalW: v })} suffix={wUnit(profile.units)} placeholder="–" label="Goal weight" inputClass="input num" bare /></div>
               </div>

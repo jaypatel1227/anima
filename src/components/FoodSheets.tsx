@@ -211,7 +211,6 @@ export function FoodSearch({ date, onAdded }: { date: string; onAdded?: () => vo
             {hits.length === 0 && <div className="empty-line">Nothing found for “{q}”.</div>}
             {hits.map((h, i) => (
               <button key={h.code + i} className="row-item" onClick={() => setPicked(h)}>
-                <span className="thumb">{h.image && <img src={h.image} alt="" loading="lazy" />}</span>
                 <span className="row-main">
                   <div className="row-title">{h.name}</div>
                   <div className="row-sub">

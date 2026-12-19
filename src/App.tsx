@@ -57,11 +57,11 @@ function Shell() {
   return (
     <div className={`shell scene-${route === "today" ? "ambient" : "focus"}`}>
       <aside className="sidebar" aria-label="Main">
-        <div className="side-brand"><Wordmark size={24} /></div>
-        <nav className="vstack" style={{ gap: 2 }}>
+        <div className="side-brand"><Wordmark size={28} /></div>
+        <nav className="vstack" style={{ gap: 3 }}>
           {tabs.map((t) => (
             <button key={t.id} className="side-link" aria-current={route === t.id ? "page" : undefined} onClick={() => navigate(t.id)}>
-              <t.icon size={16} strokeWidth={1.75} /> {t.label}
+              <t.icon size={17} strokeWidth={1.75} /> {t.label}
             </button>
           ))}
         </nav>

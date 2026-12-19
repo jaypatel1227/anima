@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from "convex/react";
 import { ChevronRight, Plus } from "lucide-react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { api } from "../../convex/_generated/api";
 import type { Id } from "../../convex/_generated/dataModel";
 import { Mark } from "../components/Brand";
@@ -37,6 +37,7 @@ export function Today() {
   const burned = (workouts ?? []).reduce((s, w) => s + w.burned, 0);
   const budget = profile.calorieGoal + (profile.subtractExercise ? burned : 0);
   const remaining = budget - totals.kcal;
+  const remainingLabel = Math.abs(Math.round(remaining)).toLocaleString();
   const isToday = date === todayISO();
   const pct = budget > 0 ? Math.min(totals.kcal / budget, 1) : 0;
 
@@ -62,7 +63,9 @@ export function Today() {
         <span className="eyebrow num">{Math.round((budget > 0 ? totals.kcal / budget : 0) * 100)}% eaten</span>
       </div>
       <div className="hero-num">
-        <span className="hero-value num">{Math.abs(Math.round(remaining)).toLocaleString()}</span>
+        <span className="hero-value num" style={{ "--figures": remainingLabel.length } as CSSProperties}>
+          {remainingLabel}
+        </span>
         <span className="hero-unit">kcal</span>
       </div>
       <div className={`bar hero-bar${remaining < 0 ? " over" : ""}`} role="progressbar" aria-label="Calories eaten" aria-valuenow={Math.round(totals.kcal)} aria-valuemax={budget}>
@@ -72,7 +75,10 @@ export function Today() {
         <div><div className="k">Eaten</div><div className="v num">{Math.round(totals.kcal).toLocaleString()}</div></div>
         <div><div className="k">Goal</div><div className="v num">{profile.calorieGoal.toLocaleString()}</div></div>
         {(burned > 0 || profile.subtractExercise) && (
-          <div><div className="k">{profile.subtractExercise ? "Burned (added)" : "Burned"}</div><div className="v num">{Math.round(burned).toLocaleString()}</div></div>
+          <div>
+            <div className="k">Burned{profile.subtractExercise && <span className="sr-only"> (added to budget)</span>}</div>
+            <div className="v num">{profile.subtractExercise && burned > 0 && "+"}{Math.round(burned).toLocaleString()}</div>
+          </div>
         )}
       </div>
       <MacroRows macros={macros} totals={totals} />
@@ -156,7 +162,7 @@ export function Today() {
               </span>
               {last14.length > 1 && (
                 <span style={{ width: 112, flex: "none" }} aria-hidden>
-                  <LineChart points={last14.map((w) => ({ date: w.date, value: kgTo(profile.units, w.weightKg) }))} from={addDays(date, -13)} to={date} height={36} showTrend={false} bare color="var(--text-2)" />
+                  <LineChart points={last14.map((w) => ({ date: w.date, value: kgTo(profile.units, w.weightKg) }))} from={addDays(date, -13)} to={date} height={36} showTrend={false} bare color="var(--accent-2)" />
                 </span>
               )}
             </>

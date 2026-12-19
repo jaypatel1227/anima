@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { fromISO, shortDate } from "../lib/date";
 
@@ -55,6 +55,7 @@ export function LineChart({
   goal?: number;
   bare?: boolean;
 }) {
+  const reduce = useReducedMotion();
   const [hover, setHover] = useState<number | null>(null);
   const W = 640;
   const H = height;
@@ -101,7 +102,7 @@ export function LineChart({
         {goal !== undefined && (
           <line x1={padL} x2={W - padR} y1={y(goal)} y2={y(goal)} stroke="var(--text-2)" strokeOpacity={0.7} vectorEffect="non-scaling-stroke" strokeDasharray="4 4" />
         )}
-                {line.length > 1 && (
+        {line.length > 1 && (
           <motion.path
             d={linePath}
             fill="none"
@@ -111,7 +112,7 @@ export function LineChart({
             vectorEffect="non-scaling-stroke"
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: reduce ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
           />
         )}
         {hover !== null && raw[hover] && (
@@ -158,7 +159,7 @@ export function LineChart({
               fontSize: 12,
               fontWeight: 500,
               fontVariantNumeric: "tabular-nums",
-              background: "var(--raised-2)",
+              background: "#171821",
               border: "1px solid var(--line-2)",
               color: "var(--text)",
               borderRadius: 6,

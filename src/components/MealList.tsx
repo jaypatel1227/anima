@@ -32,7 +32,7 @@ export function LogList({
               {items.map((e) => {
                 const sub = [e.grams ? `${Math.round(e.grams)} g` : null, e.brand, macroLine(e, macros)].filter(Boolean).join(" · ");
                 return (
-                  <button key={e._id} className="row-item" onClick={() => onEdit(e)} aria-label={`${entryName(e)}, ${Math.round(e.kcal)} kcal`}>
+                  <button key={e._id} className="row-item meal-entry" onClick={() => onEdit(e)} aria-label={`${entryName(e)}, ${Math.round(e.kcal)} kcal`}>
                     <span className="row-time">{clock(e.createdAt)}</span>
                     <span className="row-main">
                       <div className={`row-title${e.name ? "" : " dim"}`}>{entryName(e)}</div>

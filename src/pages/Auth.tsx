@@ -70,15 +70,30 @@ export function Auth() {
   return (
     <main className="auth">
       <div className="auth-card">
+        <svg className="auth-orbits" viewBox="0 0 210 132" aria-hidden="true">
+          <defs>
+            <linearGradient id="orbit" x1="0" x2="1" y1="0" y2="0">
+              <stop stopColor="#aab4ff" stopOpacity="0" />
+              <stop offset=".56" stopColor="#c6d2ff" stopOpacity=".56" />
+              <stop offset="1" stopColor="#8fd9e6" stopOpacity=".06" />
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#orbit)" strokeWidth=".8">
+            <circle cx="140" cy="-24" r="104" />
+            <circle cx="225" cy="5" r="108" />
+          </g>
+          <circle cx="108" cy="74.95" r="2.2" fill="#bec6ff" />
+          <circle cx="166.5" cy="95.78" r="1.6" fill="#9ae4ee" />
+        </svg>
         <div className="auth-brand"><Wordmark size={34} /></div>
         <h1 className="auth-title">Welcome</h1>
-        <p className="auth-sub">Calories, weight and training. Synced across your devices.</p>
+        <p className="auth-sub">Track your calories, weight, and workouts. Your log syncs across devices.</p>
         <button className="gsi-btn" type="button" onClick={go} disabled={busy} aria-busy={busy}>
           <span className="gsi-icon" aria-hidden="true"><GoogleG /></span>
           <span className="gsi-label">{busy ? "Opening Google…" : "Continue with Google"}</span>
         </button>
         {error && <div className="error auth-error" role="alert">{error}</div>}
-        <p className="auth-fine">We only use your Google name and email to set up your account. No passwords stored.</p>
+        <p className="auth-fine">We use your Google name and email to set up your account. No passwords stored.</p>
       </div>
     </main>
   );
